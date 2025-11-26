@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Portfólio | Desenvolvedor</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuração do Tailwind para Cores Personalizadas -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6',
+                        secondary: '#64748b',
+                        dark: '#0f172a',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Ícones (Lucide) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Animações personalizadas */
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+
+        /* Estilo para a barra de rolagem */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300">
+
+    <!-- Navegação -->
+    <nav class="fixed w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 font-bold text-2xl bg-gradient-to-r from-blue-500 to-cyan-500 bg-clip-text text-transparent">
+                    DevPortfolio
+                </div>
+
+                <!-- Menu Desktop -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="hover:text-blue-500 transition px-3 py-2 rounded-md text-sm font-medium">Início</a>
+                        <a href="#about" class="hover:text-blue-500 transition px-3 py-2 rounded-md text-sm font-medium">Sobre</a>
+                        <a href="#projects" class="hover:text-blue-500 transition px-3 py-2 rounded-md text-sm font-medium">Projetos</a>
+                        <a href="#contact" class="hover:text-blue-500 transition px-3 py-2 rounded-md text-sm font-medium">Contato</a>
+                        
+                        <!-- Botão Tema -->
+                        <button id="theme-toggle" class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition">
+                            <i data-lucide="moon" class="hidden dark:block w-5 h-5"></i>
+                            <i data-lucide="sun" class="block dark:hidden w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Botão Menu Mobile -->
+                <div class="md:hidden flex items-center gap-4">
+                    <button id="theme-toggle-mobile" class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition">
+                        <i data-lucide="moon" class="hidden dark:block w-5 h-5"></i>
+                        <i data-lucide="sun" class="block dark:hidden w-5 h-5"></i>
+                    </button>
+                    <button id="mobile-menu-btn" class="inline-flex items-center justify-center p-2 rounded-md hover:text-blue-500 focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile (Escondido por padrão) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block hover:bg-slate-100 dark:hover:bg-slate-800 px-3 py-2 rounded-md text-base font-medium">Início</a>
+                <a href="#about" class="block hover:bg-slate-100 dark:hover:bg-slate-800 px-3 py-2 rounded-md text-base font-medium">Sobre</a>
+                <a href="#projects" class="block hover:bg-slate-100 dark:hover:bg-slate-800 px-3 py-2 rounded-md text-base font-medium">Projetos</a>
+                <a href="#contact" class="block hover:bg-slate-100 dark:hover:bg-slate-800 px-3 py-2 rounded-md text-base font-medium">Contato</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Seção Hero (Início) -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center">
+            
+            <!-- Texto -->
+            <div class="md:w-1/2 text-center md:text-left fade-in-up">
+                <p class="text-blue-500 font-semibold mb-2">Olá, eu sou</p>
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 text-slate-900 dark:text-white">
+                    Seu Nome
+                </h1>
+                <h2 class="text-2xl md:text-3xl text-slate-600 dark:text-slate-400 mb-6">
+                    Desenvolvedor Full Stack
+                </h2>
+                <p class="text-lg text-slate-500 dark:text-slate-400 mb-8 max-w-lg mx-auto md:mx-0">
+                    Transformo ideias complexas em experiências digitais elegantes e funcionais. Apaixonado por código limpo e inovação.
+                </p>
+                <div class="flex gap-4 justify-center md:justify-start">
+                    <a href="#projects" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-full font-medium transition shadow-lg hover:shadow-blue-500/30 flex items-center gap-2">
+                        Ver Projetos <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#contact" class="border border-slate-300 dark:border-slate-700 hover:border-blue-500 hover:text-blue-500 px-8 py-3 rounded-full font-medium transition">
+                        Contato
+                    </a>
+                </div>
+                
+                <!-- Ícones Sociais -->
+                <div class="mt-8 flex gap-6 justify-center md:justify-start text-slate-500 dark:text-slate-400">
+                    <a href="#" class="hover:text-blue-500 transition transform hover:scale-110"><i data-lucide="github" class="w-6 h-6"></i></a>
+                    <a href="#" class="hover:text-blue-500 transition transform hover:scale-110"><i data-lucide="linkedin" class="w-6 h-6"></i></a>
+                    <a href="#" class="hover:text-blue-500 transition transform hover:scale-110"><i data-lucide="twitter" class="w-6 h-6"></i></a>
+                </div>
+            </div>
+
+            <!-- Imagem / Ilustração -->
+            <div class="md:w-1/2 mt-12 md:mt-0 flex justify-center fade-in-up delay-200">
+                <div class="relative w-64 h-64 md:w-96 md:h-96">
+                    <!-- Blob de fundo -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-blue-500 to-cyan-400 rounded-full blur-2xl opacity-30 animate-pulse"></div>
+                    <!-- Imagem Placeholder (Substitua pelo seu rosto) -->
+                    <img 
+                        src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix&backgroundColor=b6e3f4" 
+                        alt="Foto de Perfil" 
+                        class="relative w-full h-full rounded-full border-4 border-white dark:border-slate-800 shadow-2xl object-cover"
+                    >
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Sobre e Habilidades -->
+    <section id="about" class="py-20 bg-slate-50 dark:bg-slate-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Sobre Mim</h2>
+                <div class="w-20 h-1 bg-blue-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <p class="text-lg text-slate-600 dark:text-slate-300">
+                        Sou um desenvolvedor apaixonado por tecnologia com mais de 3 anos de experiência criando soluções web. Meu foco é sempre entregar código performático e acessível.
+                    </p>
+                    <p class="text-lg text-slate-600 dark:text-slate-300">
+                        Quando não estou codando, você pode me encontrar jogando videogames, estudando novas tecnologias ou contribuindo para projetos open-source.
+                    </p>
+                    
+                    <!-- Cards de Estatísticas -->
+                    <div class="grid grid-cols-3 gap-4 mt-8">
+                        <div class="p-4 bg-white dark:bg-slate-900 rounded-xl shadow-sm text-center">
+                            <h3 class="text-3xl font-bold text-blue-500">3+</h3>
+                            <p class="text-sm text-slate-500">Anos Exp.</p>
+                        </div>
+                        <div class="p-4 bg-white dark:bg-slate-900 rounded-xl shadow-sm text-center">
+                            <h3 class="text-3xl font-bold text-blue-500">20+</h3>
+                            <p class="text-sm text-slate-500">Projetos</p>
+                        </div>
+                        <div class="p-4 bg-white dark:bg-slate-900 rounded-xl shadow-sm text-center">
+                            <h3 class="text-3xl font-bold text-blue-500">10+</h3>
+                            <p class="text-sm text-slate-500">Clientes</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lista de Habilidades -->
+                <div class="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-lg border border-slate-100 dark:border-slate-800">
+                    <h3 class="text-xl font-bold mb-6 flex items-center gap-2">
+                        <i data-lucide="code-2" class="text-blue-500"></i> Stack Tecnológico
+                    </h3>
+                    
+                    <div class="space-y-4">
+                        <!-- Skill 1 -->
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium">HTML/CSS & Tailwind</span>
+                                <span class="text-blue-500">95%</span>
+                            </div>
+                            <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2.5">
+                                <div class="bg-blue-500 h-2.5 rounded-full" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <!-- Skill 2 -->
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium">JavaScript / React</span>
+                                <span class="text-blue-500">85%</span>
+                            </div>
+                            <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2.5">
+                                <div class="bg-blue-500 h-2.5 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                         <!-- Skill 3 -->
+                         <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium">Node.js / Backend</span>
+                                <span class="text-blue-500">70%</span>
+                            </div>
+                            <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2.5">
+                                <div class="bg-blue-500 h-2.5 rounded-full" style="width: 70%"></div>
+                            </div>
+                        </div>
+                         <!-- Skill 4 -->
+                         <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium">Git / DevOps</span>
+                                <span class="text-blue-500">80%</span>
+                            </div>
+                            <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2.5">
+                                <div class="bg-blue-500 h-2.5 rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Projetos -->
+    <section id="projects" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Meus Projetos</h2>
+                <div class="w-20 h-1 bg-blue-500 mx-auto rounded-full"></div>
+                <p class="mt-4 text-slate-600 dark:text-slate-400">Alguns dos trabalhos que desenvolvi recentemente</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Projeto 1 -->
+                <div class="bg-white dark:bg-slate-900 rounded-xl overflow-hidden shadow-lg border border-slate-100 dark:border-slate-800 hover:shadow-xl transition group">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="https://images.unsplash.com/photo-1557821552-17105176677c?w=800&q=80" alt="Projeto E-commerce" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center gap-4">
+                            <a href="#" class="p-2 bg-white rounded-full hover:bg-blue-500 hover:text-white transition"><i data-lucide="github" class="w-5 h-5"></i></a>
+                            <a href="#" class="p-2 bg-white rounded-full hover:bg-blue-500 hover:text-white transition"><i data-lucide="external-link" class="w-5 h-5"></i></a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">E-commerce App</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm mb-4">Plataforma de vendas completa com carrinho, checkout e painel administrativo.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-300 text-xs rounded-full">React</span>
+                            <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-300 text-xs rounded-full">Node.js</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projeto 2 -->
+                <div class="bg-white dark:bg-slate-900 rounded-xl overflow-hidden shadow-lg border border-slate-100 dark:border-slate-800 hover:shadow-xl transition group">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80" alt="Dashboard Financeiro" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center gap-4">
+                            <a href="#" class="p-2 bg-white rounded-full hover:bg-blue-500 hover:text-white transition"><i data-lucide="github" class="w-5 h-5"></i></a>
+                            <a href="#" class="p-2 bg-white rounded-full hover:bg-blue-500 hover:text-white transition"><i data-lucide="external-link" class="w-5 h-5"></i></a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Dashboard Financeiro</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm mb-4">Painel analítico para visualização de dados financeiros em tempo real.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-300 text-xs rounded-full">Vue.js</span>
+                            <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-300 text-xs rounded-full">Firebase</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projeto 3 -->
+                <div class="bg-white dark:bg-slate-900 rounded-xl overflow-hidden shadow-lg border border-slate-100 dark:border-slate-800 hover:shadow-xl transition group">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80" alt="Landing Page" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center gap-4">
+                            <a href="#" class="p-2 bg-white rounded-full hover:bg-blue-500 hover:text-white transition"><i data-lucide="github" class="w-5 h-5"></i></a>
+                            <a href="#" class="p-2 bg-white rounded-full hover:bg-blue-500 hover:text-white transition"><i data-lucide="external-link" class="w-5 h-5"></i></a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Landing Page SAAS</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm mb-4">Página de alta conversão otimizada para SEO e performance.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-300 text-xs rounded-full">Tailwind</span>
+                            <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-300 text-xs rounded-full">HTML5</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="https://github.com" target="_blank" class="inline-flex items-center gap-2 text-blue-500 hover:text-blue-600 font-medium">
+                    Ver mais no GitHub <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Contato -->
+    <section id="contact" class="py-20 bg-slate-50 dark:bg-slate-800/50">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Vamos Conversar?</h2>
+                <div class="w-20 h-1 bg-blue-500 mx-auto rounded-full"></div>
+                <p class="mt-4 text-slate-600 dark:text-slate-400">Estou disponível para novos projetos e oportunidades.</p>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-xl p-8 border border-slate-100 dark:border-slate-800">
+                <form onsubmit="event.preventDefault(); alert('Mensagem enviada (Demo)!');" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Nome</label>
+                            <input type="text" class="w-full px-4 py-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-blue-500 transition" placeholder="Seu nome">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Email</label>
+                            <input type="email" class="w-full px-4 py-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-blue-500 transition" placeholder="seu@email.com">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Mensagem</label>
+                        <textarea rows="4" class="w-full px-4 py-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-blue-500 transition" placeholder="Como posso ajudar?"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg transition shadow-lg hover:shadow-blue-500/30">
+                        Enviar Mensagem
+                    </button>
+                </form>
+
+                <div class="mt-8 pt-8 border-t border-slate-200 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4">
+                    <div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+                        <i data-lucide="mail" class="w-5 h-5 text-blue-500"></i>
+                        contato@seudominio.com
+                    </div>
+                    <div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+                        <i data-lucide="map-pin" class="w-5 h-5 text-blue-500"></i>
+                        São Paulo, Brasil
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-slate-200 dark:border-slate-800 text-center text-slate-500 text-sm">
+        <p>&copy; 2024 Seu Nome. Todos os direitos reservados.</p>
+        <p class="mt-2">Desenvolvido com <span class="text-red-500">❤</span> e Tailwind CSS</p>
+    </footer>
+
+    <!-- Scripts JavaScript -->
+    <script>
+        // Inicializar ícones Lucide
+        lucide.createIcons();
+
+        // Lógica do Modo Escuro
+        const themeToggleBtns = document.querySelectorAll('#theme-toggle, #theme-toggle-mobile');
+        const htmlElement = document.documentElement;
+
+        // Verificar preferência salva ou do sistema
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            htmlElement.classList.add('dark');
+        } else {
+            htmlElement.classList.remove('dark');
+        }
+
+        themeToggleBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                htmlElement.classList.toggle('dark');
+                if (htmlElement.classList.contains('dark')) {
+                    localStorage.theme = 'dark';
+                } else {
+                    localStorage.theme = 'light';
+                }
+            });
+        });
+
+        // Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Fechar menu mobile ao clicar em um link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Animação de Scroll (Fade In Up)
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Se quiser adicionar animação a outros elementos ao rolar, adicione a classe 'fade-in-up' e 'paused' no CSS
+    </script>
+</body>
+</html>
